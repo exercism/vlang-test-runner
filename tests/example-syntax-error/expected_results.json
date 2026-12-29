@@ -1,5 +1,9 @@
 {
-  "version": 2,
+  "features": {
+    "tests": [
+      "results_per_test"
+    ]
+  },
   "status": "error",
   "message": "leap.v:3:4: error: function names cannot contain uppercase letters, use snake_case instead\n    1 | module main\n    2 | \n    3 | fn is_leap_year123BahB214\n      |    ~~~~~~~~~~~~~~~~~~~~~~"
 }
