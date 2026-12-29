@@ -1,5 +1,9 @@
 {
-  "version": 2,
+  "features": {
+    "tests": [
+      "results_per_test"
+    ]
+  },
   "status": "error",
   "message": "run_test.v:4:10: error: unknown function: is_leap_year\n    2 | \n    3 | fn test_not_divisible_by_4() {\n    4 |     assert !is_leap_year(2015)\n      |             ~~~~~~~~~~~~~~~~~~\n    5 | }\n    6 |\nrun_test.v:4:9: error: operator `!` can only be used with bool types, but the value after `!` is of type `void` instead\n    2 | \n    3 | fn test_not_divisible_by_4() {\n    4 |     assert !is_leap_year(2015)\n      |            ^\n    5 | }\n    6 |\nrun_test.v:4:9: error: assert can be used only with `bool` expressions, but found `void` instead\n    2 | \n    3 | fn test_not_divisible_by_4() {\n    4 |     assert !is_leap_year(2015)\n      |            ~~~~~~~~~~~~~~~~~~~\n    5 | }\n    6 |\nrun_test.v:8:10: error: unknown function: is_leap_year\n    6 | \n    7 | fn test_divisible_by_2_not_by_4() {\n    8 |     assert !is_leap_year(1970)\n      |             ~~~~~~~~~~~~~~~~~~\n    9 | }\nrun_test.v:8:9: error: operator `!` can only be used with bool types, but the value after `!` is of type `void` instead\n    6 | \n    7 | fn test_divisible_by_2_not_by_4() {\n    8 |     assert !is_leap_year(1970)\n      |            ^\n    9 | }\nrun_test.v:8:9: error: assert can be used only with `bool` expressions, but found `void` instead\n    6 | \n    7 | fn test_divisible_by_2_not_by_4() {\n    8 |     assert !is_leap_year(1970)\n      |            ~~~~~~~~~~~~~~~~~~~\n    9 | }\nchecker summary: 6 V errors, 0 V warnings, 0 V notices\nIf the code of your project is in a folder with multiple .v files, try `v .` instead of `v run_test.v`"
 }

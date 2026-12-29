@@ -59,7 +59,7 @@ rm -rf "${build_dir}"
 # ---------- Error case (compile failure) ----------
 if [ ${compile_exit_code} -ne 0 ]; then
     jq -n --arg output "$(clean_output "${compile_output}")" \
-        '{version: 2, status: "error", message: $output}' > "${results_file}"
+        '{"features": { "tests": ["results_per_test"] }, status: "error", message: $output}' > "${results_file}"
     echo "${slug}: done"
     exit 0
 fi
@@ -151,7 +151,7 @@ fi
 # ---------- Assemble results and truncate output fields to 500 chars ----------
 jq -n --arg status "${overall}" --argjson tests "${tests_json}" '
     def trunc: if length > 500 then .[:481] + " [output truncated]" else . end;
-    {version: 2, status: $status, tests: ($tests | map(
+    {"features": { "tests" : ["results_per_test"] }, status: $status, tests: ($tests | map(
         if .output then .output |= trunc else . end
     ))}
 ' > "${results_file}"
